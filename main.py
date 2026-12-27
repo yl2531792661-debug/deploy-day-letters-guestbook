@@ -22,6 +22,7 @@ ENTRY = "Deploy Day Letters, which sells: One customer-ready release note writte
 def main() -> None:
     assert 1 <= len(ENTRY) <= 1000, "entry must be 1 to 1000 characters"
     assert ENTRY.strip(), "entry must not be only white space"
+    assert "Nora" in ENTRY and "$12" in ENTRY, "guest book must keep Nora and the $12 terms"
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
@@ -31,3 +32,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# Final note: day 1 closed with the $12 scope repeated back by Nora herself;
+# the shop stays open for day 2.
